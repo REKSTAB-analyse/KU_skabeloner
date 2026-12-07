@@ -91,6 +91,7 @@ Sæt `SKABELON = "ku_rapportskabelon.tex"` i hentechunket (se nedenfor).
 
 SKABELON <- "ku_rapportskabelon.tex"
 BRANCH   <- "main"  # <- skift kun denne linje, f.eks. til "dev", hvis I tester
+OPDATER  <- FALSE   # <- TRUE: overskriv lokale kopier med seneste fra GitHub
 base_url <- paste0(
   "https://raw.githubusercontent.com/REKSTAB-analyse/KU_skabeloner/", BRANCH
 )
@@ -116,10 +117,8 @@ exec(urllib.request.urlopen(f"{base_url}/hent_skabelon.py").read())
 ````
 
 ### Sådan virker det
-
 - Findes skabelonen og logoet allerede i mappen med '.qmd'-filen, bruges de lokale versioner.
-- Sæt `OPDATER = True` i hentechunket for at overskrive de lokale filer med den nyeste version fra GitHub (kun i Python-versionen). Sæt den tilbage til `False` bagefter.
-- Slet filerne for at få den nyeste version hentet (R-versionen).
+- Sæt `OPDATER = True` (Python) eller `OPDATER <- TRUE` (R) i hentechunket for at overskrive de lokale filer med den nyeste version fra GitHub. Sæt den tilbage til `False`/`FALSE` bagefter.
 - GitHub cacher filer i op til fem minutter efter ændring.
 
 ## Vedligeholdelse
