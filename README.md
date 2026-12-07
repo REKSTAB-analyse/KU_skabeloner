@@ -1,0 +1,129 @@
+# KU_skabeloner
+
+LaTeX-skabeloner til Quarto, der matcher KU's Word-formater. De bruges i REKSTAB Analyse til sagsnotater og rapporter. 
+
+| Skabelon | Fil | Bruges til |
+|---|---|---|
+| Sagsnotat | 'ku_skabelon.tex' | Sagsnotater, indstillinger, notater |
+| Rapport | 'ku_rapportskabelon.tex' | Rapporter med forside og indhold |
+
+'KU_logo.png' (KU-seglet) bruges af begge skabeloner.
+
+## Krav 
+
+- Quarto med LuaLaTeX (f.eks. via TinyTex)
+- Skrifttyperne Times New Roman og Arial skal være installerede
+- Enten R eller Python til at hente skabelonen - man behøver kun den ene. 
+
+## Kom i gang
+
+Opret en tom '.qmd'-fil i en mappe. Skabelonen og logoet hentes automatisk fra GitHub, første gang dokumentet renderes. 
+
+### Sagsnotat
+
+```yaml
+---
+titel: "Titel på notatet"
+sagsbehandler: "Fornavn Efternavn"
+email: "xxx@xxx.ku.dk"
+koncern: "Stab"
+enhed: "Enhed"
+telefon: 12 34 56 78        # valgfri
+modtager: "Modtager"        # valgfri
+dokumenttype: "SAGSNOTAT"   # valgfri
+format: 
+    pdf:
+        template: "ku_skabelon.tex"
+        latex_engine: lualatex
+        highlight-style: none
+execute:
+  echo: false
+  warning: false
+  message: false
+lang: da
+---
+```
+Sæt `SKABELON = "ku_skabelon.tex"` i hentechunket (se nedenfor).
+
+
+### Rapport
+```yaml
+---
+title: "Rapportens titel"   # OBS: title, ikke titel
+undertitel: "Undertitel"    # valgfri
+dato: "Oktober 2026"        # valgfri, ellers dagens dato
+afsender: ""                # valgfri, standard kan ændres i skabelonen
+forsidebillede: ""          # valgfri .png
+format: 
+    pdf:
+        template: "ku_rapportskabelon.tex"
+        latex_engine: lualatex
+        toc: true
+        highlight-style: none
+        number-sections: false  # true for at tilføje sektionsnumre
+        number-depth: 3         # valgfri
+execute:
+  echo: false
+  warning: false
+  message: false
+lang: da
+---
+```
+
+Sæt `SKABELON = "ku_rapportskabelon.tex"` i hentechunket (se nedenfor).
+
+- '#', '##' og '###' giver overskrift 1, 2 og 3. Alle kommer med i indholdet.
+- Overskrifterne er som standard ikke nummererede, jf. Word-skabelonen. Sæt `number-sections: true` for at få sektionsnumre. `number-depth` angiver, hvor dybt der nummereres (standard 3).
+- Er `number-sections: false` eller `number-depth: 0`, tilføjes der ikke sektionsnumre.
+- Enkelte overskrifter kan fravælges med `{.unnumbered}`, f.eks. `## Resumé {.unnumbered}`.
+- '####' findes ikke i Word-skabelonen og har derfor ikke et særligt format.
+
+## Hentechunket
+
+Øverst i '.qmd'-filen lige efter YAML. Vælg den version, der passer til dit kodesprog. `SKABELON` er `"ku_skabelon.tex"` (sagsnotat) eller `"ku_rapportskabelon.tex"` (rapport). 
+
+### R
+````
+```{r}
+#| label: hent skabelon
+#| include: false
+#| echo: false
+
+SKABELON <- "ku_rapportskabelon.tex"
+BRANCH   <- "main"  # <- skift kun denne linje, f.eks. til "dev", hvis I tester
+base_url <- paste0(
+  "https://raw.githubusercontent.com/REKSTAB-analyse/KU_skabeloner/", BRANCH
+)
+source(paste0(base_url, "/hent_skabelon.R"))
+```
+````
+
+### Python 
+````
+```{python}
+#| label: hent skabelon
+#| include: false
+#| echo: false
+
+import urllib.request
+
+SKABELON = "ku_rapportskabelon.tex"
+BRANCH = "main"  # <- skift kun denne linje, f.eks. til "dev", hvis I tester
+OPDATER = False  # <- True: overskriv lokale kopier med seneste fra GitHub
+base_url = f"https://raw.githubusercontent.com/REKSTAB-analyse/KU_skabeloner/{BRANCH}"
+exec(urllib.request.urlopen(f"{base_url}/hent_skabelon.py").read())
+```
+````
+
+### Sådan virker det
+
+- Findes skabelonen og logoet allerede i mappen med '.qmd'-filen, bruges de lokale versioner.
+- Sæt `OPDATER = True` i hentechunket for at overskrive de lokale filer med den nyeste version fra GitHub (kun i Python-versionen). Sæt den tilbage til `False` bagefter.
+- Slet filerne for at få den nyeste version hentet (R-versionen).
+- GitHub cacher filer i op til fem minutter efter ændring.
+
+## Vedligeholdelse
+
+1. Ret i branchen 'dev' og test med `BRANCH = "dev"` i hentechunket.
+2. Når rettelserne virker, merges 'dev' til 'main'.
+3. Brugerne henter fra 'main'.
