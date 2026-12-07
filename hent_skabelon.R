@@ -4,7 +4,7 @@ opdater <- isTRUE(get0("OPDATER"))
 
 for (navn in c(skabelon, "KU_logo.png")) {
   dest <- file.path(mappe, navn)
-  if (file.exists(dest && !opdater) {
+  if (file.exists(dest) && !opdater) {
     message("Bruger lokal kopi af ", navn)
   } else {
     tmp <- tempfile()
