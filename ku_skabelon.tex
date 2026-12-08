@@ -42,6 +42,10 @@
   \setlength{\parskip}{0pt}%
 }
 \providecommand{\pandocbounded}[1]{#1}
+% Dummy-tæller som nyere pandoc bruger til ikke-nummererede tabeller
+\makeatletter
+\@ifundefined{c@none}{\newcounter{none}}{}
+\makeatother
 $header-includes$
 \usepackage{caption}
 \usepackage{subcaption}
