@@ -49,6 +49,13 @@
 $header-includes$
 \usepackage{caption}
 \usepackage{subcaption}
+% Figurer: bliv stående i teksten, luft mellem titel og figur, og \figurnote
+\usepackage{float}
+\floatplacement{figure}{H}
+\captionsetup[figure]{position=above}
+\newcommand{\figurnote}[1]{%
+  \par\vspace{-4bp}%
+  {\raggedright\fontsize{10bp}{12bp}\selectfont #1\par}}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \setlist[itemize]{noitemsep, topsep=0pt, partopsep=0pt, parsep=1pt, left=0pt}

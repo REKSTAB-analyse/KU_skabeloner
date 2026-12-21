@@ -1,0 +1,13 @@
+# LaTeX/Quarto-hjælpefiler
+*.aux
+*.fls
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.synctex.gz
+*_files/
+
+# Testdokumenter
+*.pdf
+*.qmd
