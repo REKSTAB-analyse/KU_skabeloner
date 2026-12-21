@@ -2,6 +2,9 @@
 
 Skabeloner, der matcher KU's formater: LaTeX-skabeloner til Quarto og en PowerPoint-skabelon. De bruges i REKSTAB Analyse til sagsnotater, rapporter og præsentationer.
 
+| Skabelon | Fil | Bruges til |
+|---|---|---|
+| Sagsnotat | 'ku_skabelon.tex' | Sagsnotater, indstillinger, notater |
 | Rapport | 'ku_rapportskabelon.tex' | Rapporter med forside og indhold |
 | Præsentation | 'ku_skabelon.pptx' | PowerPoint-filer lavet med Python |
 
@@ -10,7 +13,7 @@ Skabeloner, der matcher KU's formater: LaTeX-skabeloner til Quarto og en PowerPo
 ## Krav 
 
 - Quarto med LuaLaTeX (f.eks. via TinyTex)
-- Skrifttyperne Times New Roman og Arial skal være installerede
+- Skrifttyperne Times New Roman, Arial og Open Sans skal være installerede (Open Sans bruges til figurtitler og figurnoter)
 - Enten R eller Python til at hente skabelonen - man behøver kun den ene. 
 
 ## Kom i gang
@@ -34,6 +37,7 @@ format:
         template: "ku_skabelon.tex"
         latex_engine: lualatex
         highlight-style: none
+        fig-cap-location: top
 execute:
   echo: false
   warning: false
@@ -58,6 +62,7 @@ format:
         latex_engine: lualatex
         toc: true
         highlight-style: none
+        fig-cap-location: top
         number-sections: false  # true for at tilføje sektionsnumre
         number-depth: 3         # valgfri
 execute:
@@ -88,6 +93,41 @@ bruges til `Presentation(...)`:
 ```python
 sti = os.path.join(skabelon_mappe, SKABELON)
 ```
+
+### Figurer
+
+Figurtitlen ("Figur 1: ...") står over figuren, og figurnoten står under figuren uden nummer. Det kræver `fig-cap-location: top` i YAML (se ovenfor).
+
+Figur fra en billedfil:
+
+````markdown
+Tekst før figuren.
+
+![Figurtitel](sti/til/figur.png){#fig-navn}
+
+\figurnote{Tekst til figurnoten.}
+
+Tekst efter figuren.
+````
+
+Figur fra en kodechunk:
+
+````markdown
+```{r}
+#| label: fig-navn
+#| fig-cap: "Figurtitel"
+plot(...)
+```
+
+\figurnote{Tekst til figurnoten.}
+````
+
+- Figuren skal stå alene i sit afsnit, med en tom linje før og efter. Står `\figurnote` lige efter billedet uden tom linje, forsvinder figurtitlen.
+- `\figurnote{...}` er valgfri. Uden den vises kun figurtitlen.
+- Figurtitlen er fed Open Sans, og figurnoten er kursiv Open Sans.
+- Skriv procenttegn som `\%` i figurnoten, ellers fejler renderingen.
+- Figurer bliver stående, hvor de er skrevet, og store billeder skaleres ned, så de passer til siden.
+
 
 ## Hentechunket
 
