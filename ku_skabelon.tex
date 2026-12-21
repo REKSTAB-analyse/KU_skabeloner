@@ -64,11 +64,11 @@ $header-includes$
 \usepackage{float}
 \floatplacement{figure}{H}
 \newfontfamily\kuopensans{Open Sans}
-\DeclareCaptionFont{kuopensans}{\kuopensans}
+\DeclareCaptionFont{kuopensans}{\kuopensans\fontsize{10bp}{12bp}\selectfont}
 \captionsetup[figure]{position=above, font={kuopensans,bf}}
 \newcommand{\figurnote}[1]{%
   \par\vspace{-4bp}%
-  {\raggedright\kuopensans\itshape\fontsize{10bp}{12bp}\selectfont #1\par}}
+  {\raggedright\kuopensans\itshape\fontsize{9bp}{10.8bp}\selectfont #1\par}}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \setlist[itemize]{noitemsep, topsep=0pt, partopsep=0pt, parsep=1pt, left=0pt}
