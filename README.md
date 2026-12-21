@@ -1,13 +1,11 @@
 # KU_skabeloner
 
-LaTeX-skabeloner til Quarto, der matcher KU's Word-formater. De bruges i REKSTAB Analyse til sagsnotater og rapporter. 
+Skabeloner, der matcher KU's formater: LaTeX-skabeloner til Quarto og en PowerPoint-skabelon. De bruges i REKSTAB Analyse til sagsnotater, rapporter og præsentationer.
 
-| Skabelon | Fil | Bruges til |
-|---|---|---|
-| Sagsnotat | 'ku_skabelon.tex' | Sagsnotater, indstillinger, notater |
 | Rapport | 'ku_rapportskabelon.tex' | Rapporter med forside og indhold |
+| Præsentation | 'ku_skabelon.pptx' | PowerPoint-filer lavet med Python |
 
-'KU_logo.png' (KU-seglet) bruges af begge skabeloner.
+'KU_logo.png' (KU-seglet) bruges af begge LaTeX-skabeloner.
 
 ## Krav 
 
@@ -78,9 +76,22 @@ Sæt `SKABELON = "ku_rapportskabelon.tex"` i hentechunket (se nedenfor).
 - Enkelte overskrifter kan fravælges med `{.unnumbered}`, f.eks. `## Resumé {.unnumbered}`.
 - '####' findes ikke i Word-skabelonen og har derfor ikke et særligt format.
 
+### Præsentation
+
+`ku_skabelon.pptx` bruges af Python-scripts, der laver PowerPoint med
+`python-pptx`, f.eks. [Survey_bot](https://github.com/REKSTAB-analyse/Survey_bot).
+Brug Python-hentechunket nedenfor i selve scriptet (ikke i en '.qmd') med
+`SKABELON = "ku_skabelon.pptx"`. Skabelonen gemmes i mappen angivet i
+`QUARTO_DOCUMENT_PATH`, ellers i den mappe, scriptet køres fra. Så kan stien
+bruges til `Presentation(...)`:
+
+```python
+sti = os.path.join(skabelon_mappe, SKABELON)
+```
+
 ## Hentechunket
 
-Øverst i '.qmd'-filen lige efter YAML. Vælg den version, der passer til dit kodesprog. `SKABELON` er `"ku_skabelon.tex"` (sagsnotat) eller `"ku_rapportskabelon.tex"` (rapport). 
+Øverst i '.qmd'-filen lige efter YAML. Vælg den version, der passer til dit kodesprog. `SKABELON` er `"ku_skabelon.tex"` (sagsnotat), `"ku_rapportskabelon.tex"` (rapport) eller `"ku_skabelon.pptx"` (PowerPoint).
 
 ### R
 ````
@@ -117,7 +128,7 @@ exec(urllib.request.urlopen(f"{base_url}/hent_skabelon.py").read())
 ````
 
 ### Sådan virker det
-- Findes skabelonen og logoet allerede i mappen med '.qmd'-filen, bruges de lokale versioner.
+- Findes skabelonen allerede i mappen med '.qmd'-filen (eller scriptet), bruges den lokale version. Logoet hentes kun til de to '.tex'-skabeloner.
 - Sæt `OPDATER = True` (Python) eller `OPDATER <- TRUE` (R) i hentechunket for at overskrive de lokale filer med den nyeste version fra GitHub. Sæt den tilbage til `False`/`FALSE` bagefter.
 - GitHub cacher filer i op til fem minutter efter ændring.
 
