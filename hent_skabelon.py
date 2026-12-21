@@ -7,7 +7,10 @@ skabelon_mappe = os.path.abspath(
     os.environ.get("QUARTO_DOCUMENT_PATH") or os.getcwd()
 )
 
-FILER = [globals().get("SKABELON") or "ku_skabelon.tex", "KU_logo.png"]
+skabelon_fil = globals().get("SKABELON") or "ku_skabelon.tex"
+FILER = [skabelon_fil]
+if skabelon_fil.endswith(".tex"):  # logoet bruges kun af LaTeX-skabelonerne
+    FILER.append("KU_logo.png")
 
 # True = ignorer lokale kopier og hent seneste version fra GitHub
 opdater = globals().get("OPDATER", False)
