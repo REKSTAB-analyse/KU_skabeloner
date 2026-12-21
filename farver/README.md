@@ -33,7 +33,6 @@ Farverne stammer fra [KU's designguide](https://www.ku.dk/designguide/farver).
 | Petroleum | $\color{#0A5963}\blacksquare$ `#0A5963` | $\color{#197F8E}\blacksquare$ `#197F8E` | $\color{#B7D7DE}\blacksquare$ `#B7D7DE` |
 | Grøn | $\color{#39641C}\blacksquare$ `#39641C` | $\color{#4B8325}\blacksquare$ `#4B8325` | $\color{#BECAA8}\blacksquare$ `#BECAA8` |
 | Grå | $\color{#3D3D3D}\blacksquare$ `#3D3D3D` | $\color{#666666}\blacksquare$ `#666666` | $\color{#E1DFDF}\blacksquare$ `#E1DFDF` |
-| Hvid/Gul | Hvid $\color{#FFFFFF}\blacksquare$ `#FFFFFF` | Champagne $\color{#FEFAF2}\blacksquare$ `#FEFAF2` | Gul $\color{#FFBD38}\blacksquare$ `#FFBD38` |
 
 
 ### Gradueret (nyt webdesign)
