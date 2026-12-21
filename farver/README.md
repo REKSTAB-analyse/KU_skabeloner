@@ -20,29 +20,31 @@ Farverne stammer fra [KU's designguide](https://www.ku.dk/designguide/farver).
 
 | Farve | Hex |
 |---|---|
-| KU-rød | `#901A1E` |
-| KU-grå | `#666666` |
-| KU-sort | `#1D1D1D` |
+| KU-rød | $\color{#901A1E}\blacksquare$ `#901A1E` |
+| KU-grå | $\color{#666666}\blacksquare$ `#666666` |
+| KU-sort | $\color{#1D1D1D}\blacksquare$ `#1D1D1D` |
 
 ### Farvefamilier
 
 | Familie | Mørk | Mellem | Lys |
 |---|---|---|---|
-| Rød | `#901A1E` | `#C73028` | `#DB3B0A` |
-| Blå | `#122947` | `#425570` | `#BAC7D9` |
-| Petroleum | `#0A5963` | `#197F8E` | `#B7D7DE` |
-| Grøn | `#39641C` | `#4B8325` | `#BECAA8` |
-| Grå | `#3D3D3D` | `#666666` | `#E1DFDF` |
-| Hvid/Gul | Hvid `#FFFFFF` | Champagne `#FEFAF2` | Gul `#FFBD38` |
+| Rød | $\color{#901A1E}\blacksquare$ `#901A1E` | $\color{#C73028}\blacksquare$ `#C73028` | $\color{#DB3B0A}\blacksquare$ `#DB3B0A` |
+| Blå | $\color{#122947}\blacksquare$ `#122947` | $\color{#425570}\blacksquare$ `#425570` | $\color{#BAC7D9}\blacksquare$ `#BAC7D9` |
+| Petroleum | $\color{#0A5963}\blacksquare$ `#0A5963` | $\color{#197F8E}\blacksquare$ `#197F8E` | $\color{#B7D7DE}\blacksquare$ `#B7D7DE` |
+| Grøn | $\color{#39641C}\blacksquare$ `#39641C` | $\color{#4B8325}\blacksquare$ `#4B8325` | $\color{#BECAA8}\blacksquare$ `#BECAA8` |
+| Grå | $\color{#3D3D3D}\blacksquare$ `#3D3D3D` | $\color{#666666}\blacksquare$ `#666666` | $\color{#E1DFDF}\blacksquare$ `#E1DFDF` |
+| Hvid/Gul | Hvid $\color{#FFFFFF}\blacksquare$ `#FFFFFF` | Champagne $\color{#FEFAF2}\blacksquare$ `#FEFAF2` | Gul $\color{#FFBD38}\blacksquare$ `#FFBD38` |
+
 
 ### Gradueret (nyt webdesign)
 
 | Palet | 100 | 200 | 300 | 400 |
 |---|---|---|---|---|
-| Rød | `#F4E9EA` | `#EDCFD4` | `#C73028` | `#A5000C` |
-| Blå | `#F0F4F7` | `#AFCDE3` | `#2C6694` | `#103F65` |
-| Teal | `#E2EEF1` | `#B7D7DE` | `#2A7481` | `#0E5969` |
-| Grøn | `#E9F0ED` | `#B0CABE` | `#446C5A` | `#244C3A` |
+| Rød | $\color{#F4E9EA}\blacksquare$ `#F4E9EA` | $\color{#EDCFD4}\blacksquare$ `#EDCFD4` | $\color{#C73028}\blacksquare$ `#C73028` | $\color{#A5000C}\blacksquare$ `#A5000C` |
+| Blå | $\color{#F0F4F7}\blacksquare$ `#F0F4F7` | $\color{#AFCDE3}\blacksquare$ `#AFCDE3` | $\color{#2C6694}\blacksquare$ `#2C6694` | $\color{#103F65}\blacksquare$ `#103F65` |
+| Teal | $\color{#E2EEF1}\blacksquare$ `#E2EEF1` | $\color{#B7D7DE}\blacksquare$ `#B7D7DE` | $\color{#2A7481}\blacksquare$ `#2A7481` | $\color{#0E5969}\blacksquare$ `#0E5969` |
+| Grøn | $\color{#E9F0ED}\blacksquare$ `#E9F0ED` | $\color{#B0CABE}\blacksquare$ `#B0CABE` | $\color{#446C5A}\blacksquare$ `#446C5A` | $\color{#244C3A}\blacksquare$ `#244C3A` |
+
 
 ## Kom i gang
 
