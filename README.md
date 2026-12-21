@@ -42,6 +42,10 @@ execute:
   echo: false
   warning: false
   message: false
+crossref:
+  sec-prefix: "afsnit"
+  fig-prefix: "figur"
+  fig-title: "Figur"
 lang: da
 ---
 ```
@@ -69,6 +73,10 @@ execute:
   echo: false
   warning: false
   message: false
+crossref:
+  sec-prefix: "afsnit"
+  fig-prefix: "figur"
+  fig-title: "Figur"
 lang: da
 ---
 ```
@@ -127,6 +135,17 @@ plot(...)
 - Figurtitlen er fed Open Sans, og figurnoten er kursiv Open Sans.
 - Skriv procenttegn som `\%` i figurnoten, ellers fejler renderingen.
 - Figurer bliver stående, hvor de er skrevet, og store billeder skaleres ned, så de passer til siden.
+
+
+### Henvisninger
+
+`crossref` i YAML bestemmer ordene, når man henviser til figurer og afsnit:
+
+- `fig-prefix`: ordet i brødteksten. `@fig-navn` giver "figur 1".
+- `fig-title`: ordet foran figurtitlen, f.eks. "Figur 1: ...".
+- `sec-prefix`: `@sec-navn` giver "afsnit" for en overskrift med `{#sec-navn}`.
+
+Afsnitshenvisninger får kun et nummer, hvis overskrifterne er nummererede. Det kræver `number-sections: true` i rapportens YAML. I sagsnotatet og i rapporter uden nummerering bliver der kun skrevet "afsnit".
 
 
 ## Hentechunket
