@@ -4,11 +4,14 @@ Skabeloner, der matcher KU's formater: LaTeX-skabeloner til Quarto og en PowerPo
 
 | Skabelon | Fil | Bruges til |
 |---|---|---|
-| Sagsnotat | 'ku_skabelon.tex' | Sagsnotater, indstillinger, notater |
-| Rapport | 'ku_rapportskabelon.tex' | Rapporter med forside og indhold |
-| Præsentation | 'ku_skabelon.pptx' | PowerPoint-filer lavet med Python |
+| Sagsnotat | `ku_skabelon.tex` | Sagsnotater, indstillinger, notater |
+| Rapport | `ku_rapportskabelon.tex` | Rapporter med forside og indhold |
+| Præsentation | `ku_skabelon.pptx` | PowerPoint-filer lavet med Python |
 
 'KU_logo.png' (KU-seglet) bruges af begge LaTeX-skabeloner.
+
+
+Mappen [`farver`](farver/) indeholder KU's officielle farver som JSON og funktioner til R og Python, så figurer kan bruge farverne.
 
 ## Krav 
 
