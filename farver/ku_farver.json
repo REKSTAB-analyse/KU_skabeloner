@@ -1,0 +1,23 @@
+{
+  "primaer": {
+    "_kilde": "KU's primære farver: KU-rød, KU-grå og KU-sort",
+    "roed": "#901A1E",
+    "graa": "#666666",
+    "sort": "#1D1D1D"
+  },
+  "gradueret": {
+    "_kilde": "https://www.ku.dk/designguide/farver (Farver til nyt webdesign), trin 100-400 fra lys til moerk",
+    "roed":  ["#F4E9EA", "#EDCFD4", "#C73028", "#A5000C"],
+    "blaa":  ["#F0F4F7", "#AFCDE3", "#2C6694", "#103F65"],
+    "teal":  ["#E2EEF1", "#B7D7DE", "#2A7481", "#0E5969"],
+    "groen": ["#E9F0ED", "#B0CABE", "#446C5A", "#244C3A"]
+  },
+  "familier": {
+    "_kilde": "KU-web farvefamilier (KU_farvepalet.pdf)",
+    "roed":      {"moerk": "#901A1E", "mellem": "#C73028", "lys": "#DB3B0A"},
+    "blaa":      {"moerk": "#122947", "mellem": "#425570", "lys": "#BAC7D9"},
+    "petroleum": {"moerk": "#0A5963", "mellem": "#197F8E", "lys": "#B7D7DE"},
+    "groen":     {"moerk": "#39641C", "mellem": "#4B8325", "lys": "#BECAA8"},
+    "graa":      {"moerk": "#3D3D3D", "mellem": "#666666", "lys": "#E1DFDF"},
+  }
+}
