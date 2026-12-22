@@ -13,7 +13,7 @@ Farverne stammer fra [KU's designguide](https://www.ku.dk/designguide/farver).
 ## Tre paletter
 
 - **Primære farver** (`primaer`): KU-rød, KU-grå og KU-sort. Hent dem med `ku_farve("primaer", ...)`.
-- **Farvefamilier** (`familier`): Rød, Blå, Petroleum, Grøn, Grå og Hvid/Gul med tre faste toner hver (mørk, mellem, lys). Hent dem med `ku_farve()`.
+- **Farvefamilier** (`familier`): Rød, Blå, Petroleum, Grøn og Grå med tre faste toner hver (mørk, mellem, lys). Hent dem med `ku_farve()`.
 - **Gradueret** (`gradueret`): Rød, Blå, Teal og Grøn med fire trin (100-400) fra lys til mørk, fra "Farver til nyt webdesign". Brug `ku_farver()` til at få `n` farver i en gradient.
 
 ### Primære farver
@@ -47,12 +47,12 @@ Farverne stammer fra [KU's designguide](https://www.ku.dk/designguide/farver).
 
 ## Kom i gang
 
-Læg `ku_farver.json` og R- eller Python-filen i samme mappe som dokumentet. R kræver pakken `jsonlite`. Python bruger kun standardbiblioteket.
+Der skal ikke downloades noget. Scriptet hentes direkte fra GitHub og henter selv `ku_farver.json`. R kræver pakken `jsonlite`. Python bruger kun standardbiblioteket.
 
 ### R
 
 ```r
-source("ku_farver.R")
+source(paste0("https://raw.githubusercontent.com/REKSTAB-analyse/KU_skabeloner/main/farver/ku_farver.R"))
 
 ku_farve("primaer", "roed")    # "#901A1E" (KU-rød)
 ku_farve("primaer", "sort")    # "#1D1D1D" (KU-sort)
@@ -63,7 +63,10 @@ ku_farver(5, "teal")           # 5 farver, lys til mørk
 ### Python
 
 ```python
-from ku_farver import ku_farve, ku_farver
+import urllib.request
+
+URL = ("https://raw.githubusercontent.com/REKSTAB-analyse/KU_skabeloner/main/farver/ku_farver.py")
+exec(urllib.request.urlopen(URL).read())
 
 ku_farve("primaer", "roed")    # "#901A1E" (KU-rød)
 ku_farve("primaer", "sort")    # "#1D1D1D" (KU-sort)
@@ -71,11 +74,40 @@ ku_farve("petroleum", "lys")   # "#B7D7DE"
 ku_farver(5, "teal")           # 5 farver, lys til mørk
 ```
 
+### Fast version eller lokal kopi
+
+- `main` i adressen er den officielle version. Skift til `dev` for at teste ændringer.
+- Ligger `ku_farver.json` i den mappe, koden køres fra, bruges den lokale fil i stedet for GitHub-versionen.
+- Vil man hellere have en lokal kopi, lægges `ku_farver.json` og R- eller Python-filen i samme mappe som dokumentet. Brug så `source("ku_farver.R")` eller `from ku_farver import ku_farve, ku_farver`.
+- GitHub cacher filer i op til fem minutter efter en ændring.
+
+## Eksempler
+
+Eksemplerne ligger i mappen [`eksempler`](eksempler/) og henter funktionerne direkte fra GitHub. Kør dem fra mappen `eksempler`. De gemmer billederne i den mappe, de køres fra.
+
+### Gradient: mørkere farve ved højere værdi
+
+`ku_farver(n, "blaa")` giver `n` farver fra lys til mørk. Søjlerne er sorteret, så den højeste er mørkest.
+
+| R (ggplot2) | Python (matplotlib) |
+|---|---|
+| ![Søjlediagram i R](eksempler/eksempel_soejler_r.png) | ![Søjlediagram i Python](eksempler/eksempel_soejler_py.png) |
+
+### Navngivne farver: KU-rød og KU-grå
+
+`ku_farve("primaer", "roed")` og `ku_farve("primaer", "graa")` giver de to primære farver.
+
+| R (ggplot2) | Python (matplotlib) |
+|---|---|
+| ![Linjediagram i R](eksempler/eksempel_linjer_r.png) | ![Linjediagram i Python](eksempler/eksempel_linjer_py.png) |
+
+Hele koden findes i [`eksempler.R`](eksempler/eksempler.R) og [`eksempler.py`](eksempler/eksempler.py).
+
 ## Funktionerne
 
 ### `ku_farve(familie, tone = "moerk")`
 
-Én navngiven farve. `familie` er `"primaer"`, `"roed"`, `"blaa"`, `"petroleum"`, `"groen"`, `"graa"` eller `"hvid_gul"`. For `primaer` er `tone` `"roed"`, `"graa"` eller `"sort"`. For de andre familier er `tone` `"moerk"`, `"mellem"` eller `"lys"`, og for `hvid_gul` er den `"hvid"`, `"champagne"` eller `"gul"`.
+Én navngiven farve. `familie` er `"primaer"`, `"roed"`, `"blaa"`, `"petroleum"`, `"groen"` eller `"graa"`. For `primaer` er `tone` `"roed"`, `"graa"` eller `"sort"`. For de andre familier er `tone` `"moerk"`, `"mellem"` eller `"lys"`.
 
 ### `ku_farver(n, palette = "blaa", fra = 2, til = 4)`
 
@@ -87,3 +119,12 @@ ku_farver(5, "teal")           # 5 farver, lys til mørk
 - Mellemfarverne er regnet ud, så tilgængelighedskravene i designguiden gælder kun de fire officielle trin. Tjek kontrasten, hvis farverne bruges til tekst.
 
 Navnene kan også skrives med æ, ø og å (`"rød"`, `"blå"`, `"grøn"`, `"grå"`, `"mørk"`, `"primær"`).
+
+## Ret farverne
+
+Farverne rettes kun i `ku_farver.json`. R og Python bruger så de nye farver med det samme.
+
+- Filen skal være gyldig JSON. Der må ikke stå komma efter det sidste element i en blok, og alle navne skal stå i dobbelte citationstegn.
+- Nøgler, der starter med `_` (f.eks. `_kilde`), er noter og bliver sprunget over.
+- Ret i `dev`, test med `dev` i adressen, og merge derefter til `main`.
+- Brugerne henter fra `main`. GitHub cacher i op til fem minutter.
