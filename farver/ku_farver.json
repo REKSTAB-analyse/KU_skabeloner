@@ -18,6 +18,6 @@
     "blaa":      {"moerk": "#122947", "mellem": "#425570", "lys": "#BAC7D9"},
     "petroleum": {"moerk": "#0A5963", "mellem": "#197F8E", "lys": "#B7D7DE"},
     "groen":     {"moerk": "#39641C", "mellem": "#4B8325", "lys": "#BECAA8"},
-    "graa":      {"moerk": "#3D3D3D", "mellem": "#666666", "lys": "#E1DFDF"},
+    "graa":      {"moerk": "#3D3D3D", "mellem": "#666666", "lys": "#E1DFDF"}
   }
 }
